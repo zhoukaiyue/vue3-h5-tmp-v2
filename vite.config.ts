@@ -41,6 +41,8 @@ export default defineConfig(({ mode }) => {
             // 需要的 polyfills 列表
             'es.symbol',
             'es.array.filter',
+            'es.array.flat',
+            'es.array.flat-map',
             'es.promise',
             'es.promise.finally',
             'es/map',
@@ -55,6 +57,7 @@ export default defineConfig(({ mode }) => {
             'web.dom-collections.for-each',
             'esnext.global-this',
             'esnext.string.match-all',
+            'es.string.pad-start',
             'es.object.entries',
             'es.object.values',
           ],
@@ -72,7 +75,8 @@ export default defineConfig(({ mode }) => {
       legalComments: 'none',
     },
     build: {
-      target: 'es2015',
+      // 启用 legacy 时由插件管理构建目标，关闭时使用 es2015。
+      ...(enableLegacy ? {} : { target: 'es2015' }),
       cssCodeSplit: false,
       emptyOutDir: true,
       assetsDir: 'assets',
